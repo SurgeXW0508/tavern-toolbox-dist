@@ -1,0 +1,10 @@
+{
+  "display_name": "酒馆工具箱",
+  "loading_order": 200,
+  "requires": [],
+  "optional": [],
+  "js": "index.js?v=1fbf49d",
+  "homePage": "https://github.com/SurgeXW0508/tavern-toolbox-dist",
+  "version": "0.60.0",
+  "auto_update": true
+}
