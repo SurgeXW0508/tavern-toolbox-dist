@@ -3,8 +3,8 @@
   "loading_order": 200,
   "requires": [],
   "optional": [],
-  "js": "index.js?v=120188b",
+  "js": "index.js?v=467d381",
   "homePage": "https://github.com/SurgeXW0508/tavern-toolbox-dist",
-  "version": "0.63.1",
+  "version": "0.64.0",
   "auto_update": true
 }
