@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-C5J664ED.js";function o(t){return typeof t=="string"&&t.length<=253&&/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i.test(t)&&!t.includes("..")?t.toLowerCase():null}n(o,"safeHostname");function r(t){try{let e=new URL(t);return["https:","http:"].includes(e.protocol)?o(e.hostname):null}catch{return null}}n(r,"imageHostname");export{o as a,r as b};
