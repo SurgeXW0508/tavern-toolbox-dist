@@ -1062,18 +1062,19 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
 .tt-dialog-checkbox strong{color:var(--tt-dialog-text);font-size:12.5px;font-weight:650;line-height:1.35}
 .tt-dialog-checkbox small{color:var(--tt-dialog-muted);font-size:11px;line-height:1.4}
 
-/* Upgraded quick-commands manager dialog (sticky header/footer + single list scroll) */
+/* Upgraded quick-commands manager dialog (sticky header/footer + single list scroll, compact proportions shared by Oracle & Genesis) */
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog{
   --tt-qc-dialog-accent:var(--tt-dialog-accent,#a65332);
   --tt-qc-dialog-on-accent:var(--tt-dialog-on-accent,#fff);
   display:flex;
   flex-direction:column;
   overflow:hidden;
-  width:min(620px,calc(var(--tt-host-width,100vw) - 24px),calc(100vw - 24px));
-  height:min(560px,calc(var(--tt-dialog-viewport-height,100dvh) - 24px));
-  max-height:min(680px,calc(var(--tt-dialog-viewport-height,100dvh) - 24px));
-  padding:16px 18px;
-  gap:8px;
+  width:min(460px,calc(100vw - 24px));
+  height:min(500px,calc(var(--tt-dialog-viewport-height,100dvh) - 24px));
+  max-height:min(620px,calc(var(--tt-dialog-viewport-height,100dvh) - 24px));
+  padding:12px 14px;
+  border-radius:16px;
+  gap:7px;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 }
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog>:not(.tt-oracle-quick-dialog-list){flex:none}
@@ -1095,28 +1096,30 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
 @media(prefers-color-scheme:dark){
   .tt-dialog-layer.tt-oracle-quick-layer[data-theme="auto"] .tt-oracle-quick-dialog{--tt-qc-dialog-accent:var(--tt-dialog-accent,#d69e43);--tt-qc-dialog-on-accent:var(--tt-dialog-on-accent,#211b14)}
 }
-.tt-oracle-quick-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.tt-oracle-quick-dialog-head-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
-.tt-oracle-quick-dialog-head h3{margin:0;font-size:17px;font-weight:700;line-height:1.25}
-.tt-oracle-quick-dialog-head p{margin:0;color:var(--tt-dialog-muted);font-size:11.5px;line-height:1.45}
-.tt-oracle-quick-dialog :is(.tt-oracle-quick-dialog-close,.tt-oracle-quick-dialog-favorite,.tt-oracle-quick-dialog-more,.tt-oracle-quick-dialog-row-tools button) svg{
+.tt-oracle-quick-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tt-oracle-quick-dialog-head-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.tt-oracle-quick-dialog-head h3{margin:0;font-size:14.5px;font-weight:700;line-height:1.25}
+.tt-oracle-quick-dialog-head p{margin:0;color:var(--tt-dialog-muted);font-size:11px;line-height:1.4}
+.tt-oracle-quick-dialog .tt-oracle-quick-dialog-close svg{display:block;width:14px;height:14px;flex:none}
+.tt-oracle-quick-dialog :is(.tt-oracle-quick-dialog-favorite,.tt-oracle-quick-dialog-more,.tt-oracle-quick-dialog-row-tools button) svg{
   display:block;
-  width:15px;
-  height:15px;
+  width:13.5px;
+  height:13.5px;
   flex:none;
 }
-.tt-oracle-quick-dialog-add svg{display:block;width:14px;height:14px;flex:none}
+.tt-oracle-quick-dialog-add svg{display:block;width:13px;height:13px;flex:none}
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-close{
   flex:none;
   display:inline-grid;
   place-items:center;
-  width:32px;
-  height:32px;
-  min-width:32px;
-  min-height:32px;
+  width:26px;
+  height:26px;
+  min-width:26px;
+  min-height:26px;
+  margin:-2px -3px 0 0;
   padding:0;
   border:1px solid transparent!important;
-  border-radius:8px!important;
+  border-radius:7px!important;
   --tt-dialog-action-bg:transparent;
   --tt-dialog-action-color:var(--tt-dialog-muted);
 }
@@ -1127,12 +1130,13 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-search-row{
   display:flex;
   align-items:center;
-  gap:7px;
-  min-height:36px;
+  gap:6px;
+  min-height:32px;
+  height:32px;
   margin:0;
-  padding:0 10px;
+  padding:0 9px;
   border:1px solid var(--tt-dialog-line);
-  border-radius:10px;
+  border-radius:9px;
   background:var(--tt-dialog-field);
   transition:border-color .15s ease,box-shadow .15s ease;
 }
@@ -1155,19 +1159,19 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
   color:var(--tt-dialog-muted);
   pointer-events:none;
 }
-.tt-oracle-quick-dialog-search-icon svg{display:block;width:15px;height:15px}
+.tt-oracle-quick-dialog-search-icon svg{display:block;width:13.5px;height:13.5px}
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-search-row>[data-quick-dialog-search]{
   flex:1 1 auto;
   min-width:0;
   width:100%;
-  min-height:34px;
+  min-height:30px;
   margin:0;
   padding:0;
   border:0;
   border-radius:0;
   background:transparent;
   color:var(--tt-dialog-text);
-  font-size:12.5px;
+  font-size:12px;
   line-height:1.35;
   outline:0;
 }
@@ -1181,17 +1185,17 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  min-height:36px;
+  gap:6px;
+  min-height:28px;
   padding:0;
 }
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-filters{
   display:inline-flex;
   align-items:center;
   gap:2px;
-  padding:3px;
+  padding:2px;
   border:1px solid var(--tt-dialog-line);
-  border-radius:10px;
+  border-radius:8px;
   background:color-mix(in srgb,var(--tt-dialog-button) 65%,var(--tt-dialog-bg));
 }
 .tt-dialog-layer.tt-oracle-quick-layer[data-theme="ink"] .tt-oracle-quick-dialog .tt-oracle-quick-dialog-filters{
@@ -1199,15 +1203,16 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
   background:#f0f0ec;
 }
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-filters button{
-  min-height:30px;
-  padding:4px 11px;
+  height:24px;
+  min-height:24px;
+  padding:0 9px;
   border:0!important;
-  border-radius:7px!important;
+  border-radius:6px!important;
   --tt-dialog-action-bg:transparent;
   --tt-dialog-action-color:var(--tt-dialog-muted);
-  font-size:12px;
+  font-size:11.5px;
   font-weight:600;
-  line-height:1.2;
+  line-height:1;
 }
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-filters button.active{
   --tt-dialog-action-bg:var(--tt-dialog-field);
@@ -1222,45 +1227,47 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-meta{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:7px;
 }
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-meta>[data-quick-summary]{
   color:var(--tt-dialog-muted);
-  font-size:11.5px;
+  font-size:11px;
   font-weight:600;
   font-variant-numeric:tabular-nums;
 }
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-add{
   display:inline-flex;
   align-items:center;
-  gap:4px;
-  min-height:34px;
-  padding:6px 12px;
+  gap:3px;
+  height:28px;
+  min-height:28px;
+  padding:0 10px;
   border:1px solid transparent!important;
-  border-radius:9px!important;
+  border-radius:8px!important;
   --tt-dialog-action-bg:var(--tt-qc-dialog-accent);
   --tt-dialog-action-color:var(--tt-qc-dialog-on-accent);
-  font-size:12px;
+  font-size:11.5px;
   font-weight:650;
+  line-height:1;
 }
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-list{
   flex:1 1 auto;
   min-height:64px;
   display:flex;
   flex-direction:column;
-  gap:6px;
+  gap:5px;
   overflow-y:auto;
   overscroll-behavior:contain;
-  padding:2px 1px;
+  padding:1px;
 }
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-list article{
   display:grid;
-  grid-template-columns:34px minmax(0,1fr) 34px;
+  grid-template-columns:26px minmax(0,1fr) 26px;
   align-items:center;
-  gap:6px;
-  padding:7px 8px;
+  gap:4px;
+  padding:5px 6px;
   border:1px solid var(--tt-dialog-line);
-  border-radius:11px;
+  border-radius:10px;
   background:var(--tt-dialog-field);
 }
 .tt-dialog-layer.tt-oracle-quick-layer[data-theme="ink"] .tt-oracle-quick-dialog .tt-oracle-quick-dialog-list article{border-width:1.5px}
@@ -1268,13 +1275,14 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-more{
   display:inline-grid;
   place-items:center;
-  width:34px;
-  height:34px;
-  min-width:34px;
-  min-height:34px;
+  width:26px;
+  height:26px;
+  min-width:26px;
+  min-height:26px;
+  margin:0;
   padding:0;
   border:1px solid transparent!important;
-  border-radius:8px!important;
+  border-radius:7px!important;
   --tt-dialog-action-bg:transparent;
   --tt-dialog-action-color:var(--tt-dialog-muted);
 }
@@ -1287,12 +1295,13 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-main{
   display:flex;
   min-width:0;
+  min-height:0;
   flex-direction:column;
   align-items:flex-start;
-  gap:3px;
-  padding:3px 4px;
+  gap:1.5px;
+  padding:2px 4px;
   border:0!important;
-  border-radius:8px!important;
+  border-radius:7px!important;
   --tt-dialog-action-bg:transparent;
   --tt-dialog-action-color:var(--tt-dialog-text);
   text-align:left;
@@ -1305,9 +1314,9 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
   text-overflow:ellipsis;
   white-space:nowrap;
   color:var(--tt-dialog-text);
-  font-size:13px;
+  font-size:12.5px;
   font-weight:650;
-  line-height:1.3;
+  line-height:1.28;
 }
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-main small{
   display:-webkit-box;
@@ -1317,9 +1326,9 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
   -webkit-box-orient:vertical;
   -webkit-line-clamp:2;
   color:var(--tt-dialog-muted);
-  font-size:11px;
+  font-size:10.5px;
   font-weight:400;
-  line-height:1.4;
+  line-height:1.38;
 }
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-tools{
   grid-column:1/-1;
@@ -1327,51 +1336,60 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
   flex-wrap:wrap;
   align-items:center;
   justify-content:flex-end;
-  gap:6px;
-  padding-top:6px;
-  border-top:1px solid var(--tt-dialog-line);
+  gap:4px;
+  margin-top:2px;
+  padding-top:5px;
+  border-top:1px solid color-mix(in srgb,var(--tt-dialog-line) 75%,transparent);
 }
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-lock-hint{
   margin-right:auto;
   color:var(--tt-dialog-muted);
-  font-size:11px;
+  font-size:10.5px;
   line-height:1.3;
 }
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-btns{
   display:inline-flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:5px;
+  gap:3px;
 }
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-tools button{
   display:inline-grid;
   place-items:center;
-  width:34px;
-  min-width:34px;
-  height:32px;
-  min-height:32px;
+  width:26px;
+  min-width:26px;
+  height:26px;
+  min-height:26px;
+  margin:0;
   padding:0;
-  border:1px solid var(--tt-dialog-line)!important;
-  border-radius:8px!important;
-  --tt-dialog-action-bg:var(--tt-dialog-bg);
+  border:1px solid transparent!important;
+  border-radius:7px!important;
+  --tt-dialog-action-bg:transparent;
+  --tt-dialog-action-color:var(--tt-dialog-muted);
+}
+.tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-tools button:not(:disabled):hover{
+  --tt-dialog-action-bg:var(--tt-dialog-button);
   --tt-dialog-action-color:var(--tt-dialog-text);
 }
-.tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-tools button:not(:disabled):hover{--tt-dialog-action-bg:var(--tt-dialog-button)}
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-tools button.danger{--tt-dialog-action-color:var(--tt-dialog-danger-text,#b4372c)}
+.tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-tools button.danger:not(:disabled):hover{
+  --tt-dialog-action-bg:color-mix(in srgb,var(--tt-dialog-danger-text,#b4372c) 11%,transparent);
+  --tt-dialog-action-color:var(--tt-dialog-danger-text,#b4372c);
+}
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-empty{
-  margin:16px 10px;
+  margin:14px 10px;
   color:var(--tt-dialog-muted);
-  font-size:12px;
+  font-size:11.5px;
   text-align:center;
 }
 .tt-oracle-quick-dialog-conflict{
   display:flex;
   flex-direction:column;
-  gap:8px;
-  margin-top:4px;
-  padding:9px 11px;
+  gap:6px;
+  margin-top:2px;
+  padding:8px 10px;
   border:1px solid color-mix(in srgb,#c0473f 34%,var(--tt-dialog-line));
-  border-radius:10px;
+  border-radius:9px;
   background:color-mix(in srgb,#c0473f 8%,var(--tt-dialog-field));
   color:var(--tt-dialog-text);
 }
@@ -1381,34 +1399,36 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
 @media(prefers-color-scheme:dark){.tt-dialog-layer[data-theme="auto"] .tt-oracle-quick-dialog-conflict p,.tt-dialog-layer.tt-oracle-quick-layer[data-theme="auto"] .tt-oracle-quick-dialog-conflict p{color:#f5a39b!important}}
 .tt-dialog-layer[data-theme="ink"] .tt-oracle-quick-dialog-conflict{border-width:1.5px;border-color:#3a3935;background:#ffffff}
 .tt-dialog-layer[data-theme="ink"] .tt-oracle-quick-dialog-conflict p,.tt-dialog-layer.tt-oracle-quick-layer[data-theme="ink"] .tt-oracle-quick-dialog-conflict p{color:#141413!important}
-.tt-oracle-quick-dialog-conflict-actions{display:flex;flex-wrap:wrap;gap:6px}
-.tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog-conflict-actions button{min-height:32px;padding:5px 10px;border:1px solid var(--tt-dialog-line)!important;border-radius:8px!important;background:var(--tt-dialog-bg)!important;color:var(--tt-dialog-text)!important;font-size:11px;font-weight:600;line-height:1.25!important;cursor:pointer}
+.tt-oracle-quick-dialog-conflict-actions{display:flex;flex-wrap:wrap;gap:5px}
+.tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog-conflict-actions button{min-height:28px;padding:4px 9px;border:1px solid var(--tt-dialog-line)!important;border-radius:7px!important;background:var(--tt-dialog-bg)!important;color:var(--tt-dialog-text)!important;font-size:11px;font-weight:600;line-height:1.2!important;cursor:pointer}
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog-conflict-actions button:disabled{opacity:.45;cursor:not-allowed}
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-footer{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  padding-top:10px;
+  gap:6px;
+  padding-top:8px;
   border-top:1px solid var(--tt-dialog-line);
 }
 .tt-oracle-quick-dialog .tt-oracle-quick-dialog-tools{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:6px;
+  gap:5px;
   min-width:0;
 }
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-tools button{
-  min-height:34px;
-  padding:5px 9px;
+  height:28px;
+  min-height:28px;
+  padding:0 9px;
   border:1px solid var(--tt-dialog-line)!important;
-  border-radius:8px!important;
+  border-radius:7px!important;
   --tt-dialog-action-bg:var(--tt-dialog-field);
   --tt-dialog-action-color:var(--tt-dialog-muted);
-  font-size:11.5px;
+  font-size:11px;
   font-weight:600;
+  line-height:1;
 }
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-tools button[hidden]{display:none}
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-tools button:hover{--tt-dialog-action-bg:var(--tt-dialog-button);--tt-dialog-action-color:var(--tt-dialog-text)}
@@ -1419,18 +1439,20 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-footer>.tt-dialog-actions{
   display:flex;
   flex:none;
-  gap:6px;
+  gap:5px;
   margin:0 0 0 auto;
   padding-top:0;
   border-top:0;
 }
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-footer>.tt-dialog-actions button{
-  min-width:64px;
-  min-height:36px;
-  padding:6px 14px;
-  border-radius:9px!important;
-  font-size:12.5px;
+  min-width:56px;
+  height:30px;
+  min-height:30px;
+  padding:0 12px;
+  border-radius:8px!important;
+  font-size:12px;
   font-weight:650;
+  line-height:1;
 }
 .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-footer>.tt-dialog-actions button.primary{
   border-color:transparent!important;
@@ -1441,30 +1463,29 @@ body:has(>#tavern-toolbox-root:not([hidden]) .tt-oracle)>#tavern-toolbox-fab{z-i
   border:1.5px solid var(--tt-dialog-line)!important;
   --tt-dialog-action-bg:var(--tt-dialog-field);
 }
-@media(max-width:599px),(pointer:coarse){
-  .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog{padding:14px}
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-search-row{min-height:40px}
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-search-row>[data-quick-dialog-search]{min-height:38px}
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-list article{grid-template-columns:38px minmax(0,1fr) 38px}
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-favorite,
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-more{width:38px;height:38px;min-width:38px;min-height:38px}
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-tools button{width:38px;min-width:38px;height:36px;min-height:36px}
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-filters button,
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-add,
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-tools button,
-  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-footer>.tt-dialog-actions button{min-height:38px}
+@media(max-width:599px){
+  .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog{padding:11px 12px}
 }
 @media(pointer:coarse){
+  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-search-row{min-height:34px;height:34px}
   .tt-oracle-quick-dialog .tt-oracle-quick-dialog-search-row>[data-quick-dialog-search]{font-size:16px}
+  .tt-oracle-quick-dialog .tt-oracle-quick-dialog-list article{grid-template-columns:30px minmax(0,1fr) 30px}
+  .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-favorite,
+  .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-more,
+  .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-row-tools button{width:30px;height:30px;min-width:30px;min-height:30px}
+  .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-filters button{height:28px;min-height:28px}
+  .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-add,
+  .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-tools button,
+  .tt-dialog-layer.tt-oracle-quick-layer .tt-oracle-quick-dialog .tt-oracle-quick-dialog-footer>.tt-dialog-actions button{height:32px;min-height:32px}
 }
-`;var O=50,Ct=h("star-solid"),Mt=h("star"),At=h("more"),Bt='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3h9M8 13V5.5M4.5 8.5L8 5l3.5 3.5"/></svg>',Lt=h("up"),Tt=h("down"),Ft='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13h9M8 3v7.5M4.5 7.5L8 11l3.5-3.5"/></svg>',Rt=h("copy"),Vt=h("trash"),Et=h("search"),Ot=h("x"),bt=h("plus"),vt=g(c=>`${String(c?.name||"").replace(/\s+/g," ").trim().toLocaleLowerCase()}\0${String(c?.content||"").trim()}`,"normalizeCommandKey");function Dt(c,j="",n=""){if(j)return{accent:String(j).trim(),onAccent:String(n||"").trim()};let b=c?.defaultView,k=c?.querySelector?.("#tavern-toolbox-root .tt-oracle");if(!b?.getComputedStyle||!k)return{accent:"",onAccent:""};try{let v=b.getComputedStyle(k),y=(v.getPropertyValue("--app-accent")||v.getPropertyValue("--tt-oracle-accent")||"").trim(),N=(v.getPropertyValue("--tt-oracle-on-accent")||v.getPropertyValue("--tt-dialog-on-accent")||"").trim();return{accent:y,onAccent:N}}catch{return{accent:"",onAccent:""}}}g(Dt,"resolveDialogAccent");function Ht(c){return(Array.isArray(c)?c:[]).filter(n=>n&&(String(n.name||"").trim()||String(n.content||"").trim())).map(n=>{let b=String(n.name||"").trim()||"\u672A\u547D\u540D\u5FEB\u6377\u6307\u4EE4",k=n.favorite?" [\u2605 \u5E38\u9A7B]":"",v=String(n.content||"").trim();return`### ${b}${k}
+`;var O=50,Ct=h("star-solid"),Mt=h("star"),At=h("more"),Bt='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3h9M8 13V5.5M4.5 8.5L8 5l3.5 3.5"/></svg>',Lt=h("up"),Tt=h("down"),Ft='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13h9M8 3v7.5M4.5 7.5L8 11l3.5-3.5"/></svg>',Rt=h("copy"),Vt=h("trash"),Et=h("search"),Ot=h("x"),bt=h("plus"),vt=g(c=>`${String(c?.name||"").replace(/\s+/g," ").trim().toLocaleLowerCase()}\0${String(c?.content||"").trim()}`,"normalizeCommandKey");function Dt(c,j="",n=""){if(j)return{accent:String(j).trim(),onAccent:String(n||"").trim()};let b=c?.defaultView,y=c?.querySelector?.("#tavern-toolbox-root .tt-oracle");if(!b?.getComputedStyle||!y)return{accent:"",onAccent:""};try{let v=b.getComputedStyle(y),w=(v.getPropertyValue("--app-accent")||v.getPropertyValue("--tt-oracle-accent")||"").trim(),N=(v.getPropertyValue("--tt-oracle-on-accent")||v.getPropertyValue("--tt-dialog-on-accent")||"").trim();return{accent:w,onAccent:N}}catch{return{accent:"",onAccent:""}}}g(Dt,"resolveDialogAccent");function Gt(c){return(Array.isArray(c)?c:[]).filter(n=>n&&(String(n.name||"").trim()||String(n.content||"").trim())).map(n=>{let b=String(n.name||"").trim()||"\u672A\u547D\u540D\u5FEB\u6377\u6307\u4EE4",y=n.favorite?" [\u2605 \u5E38\u9A7B]":"",v=String(n.content||"").trim();return`### ${b}${y}
 ${v}`}).join(`
 
-`)}g(Ht,"formatQuickCommandsDraft");function It(c,j){let n=Array.isArray(c)?c:[],b=Array.isArray(j)?j:[],k=new Set(n.map(y=>y?.id).filter(Boolean)),v=new Set(n.map(vt));return b.filter(y=>y&&!k.has(y.id)&&!v.has(vt(y)))}g(It,"findMissingDefaultQuickCommands");function Wt(c,j,{sanitize:n,defaults:b,idPrefix:k="quick",title:v="\u7BA1\u7406\u5FEB\u6377\u6307\u4EE4",description:y="\u70B9\u4EAE\u661F\u6807\u8BBE\u4E3A\u5E38\u9A7B\u9879\uFF0C\u5C06\u9ED8\u8BA4\u5C55\u793A\u5728\u5FEB\u6377\u9762\u677F\u9996\u9875\uFF1B\u5176\u4F59\u9879\u53EF\u5C55\u5F00\u6216\u641C\u7D22\u8C03\u7528\u3002",exampleName:N="\u65B0\u7684\u5FEB\u6377\u6307\u4EE4",restoreName:D="\u5185\u7F6E\u793A\u4F8B",restoreButtonLabel:wt="",maxItems:X=O,accent:kt="",onAccent:yt="",signal:Y,onSave:Z=null,styles:qt=null}={}){return new Promise(tt=>{if(Y?.aborted){tt(null);return}(qt||ct(c))?.ensureMany?.([["oracle",ft],["quick-commands",ht]]);let s=Math.max(0,Math.min(O,Number.isFinite(Number(X))?Math.trunc(Number(X)):O)),S=new AbortController,o=n(j).slice(0,s),F="",L="all",$="",i=!1,H=null,I=null,q=Dt(c,kt,yt),l=pt(c,"tt-oracle-quick-layer",q);q.accent&&l.style.setProperty("--tt-qc-dialog-accent",q.accent),q.onAccent&&l.style.setProperty("--tt-qc-dialog-on-accent",q.onAccent);let zt=wt||`\u6062\u590D${D}`;l.innerHTML=`<div class="tt-dialog tt-oracle-quick-dialog" role="dialog" aria-modal="true">
+`)}g(Gt,"formatQuickCommandsDraft");function Ht(c,j){let n=Array.isArray(c)?c:[],b=Array.isArray(j)?j:[],y=new Set(n.map(w=>w?.id).filter(Boolean)),v=new Set(n.map(vt));return b.filter(w=>w&&!y.has(w.id)&&!v.has(vt(w)))}g(Ht,"findMissingDefaultQuickCommands");function Wt(c,j,{sanitize:n,defaults:b,idPrefix:y="quick",title:v="\u7BA1\u7406\u5FEB\u6377\u6307\u4EE4",description:w="\u70B9\u4EAE\u661F\u6807\u7F6E\u9876\u5230\u5FEB\u6377\u9762\u677F\u9996\u9875\uFF0C\u70B9\u9009\u4EC5\u586B\u5165\u4E0D\u53D1\u9001",exampleName:N="\u65B0\u7684\u5FEB\u6377\u6307\u4EE4",restoreName:D="\u5185\u7F6E\u793A\u4F8B",restoreButtonLabel:wt="",maxItems:X=O,accent:kt="",onAccent:yt="",signal:Y,onSave:Z=null,styles:qt=null}={}){return new Promise(tt=>{if(Y?.aborted){tt(null);return}(qt||ct(c))?.ensureMany?.([["oracle",ft],["quick-commands",ht]]);let s=Math.max(0,Math.min(O,Number.isFinite(Number(X))?Math.trunc(Number(X)):O)),S=new AbortController,o=n(j).slice(0,s),F="",L="all",$="",i=!1,G=null,H=null,q=Dt(c,kt,yt),l=pt(c,"tt-oracle-quick-layer",q);q.accent&&l.style.setProperty("--tt-qc-dialog-accent",q.accent),q.onAccent&&l.style.setProperty("--tt-qc-dialog-on-accent",q.onAccent);let zt=wt||`\u6062\u590D${D}`;l.innerHTML=`<div class="tt-dialog tt-oracle-quick-dialog" role="dialog" aria-modal="true">
       <header class="tt-oracle-quick-dialog-head">
         <div class="tt-oracle-quick-dialog-head-copy">
           <h3>${x(v)}</h3>
-          <p>${x(y)}</p>
+          ${w?`<p>${x(w)}</p>`:""}
         </div>
         <button type="button" class="tt-oracle-quick-dialog-close" data-quick-close aria-label="\u5173\u95ED" title="\u5173\u95ED">${Ot}</button>
       </header>
@@ -1497,7 +1518,7 @@ ${v}`}).join(`
         </div>
         <div class="tt-dialog-actions"><button type="button" data-cancel>\u53D6\u6D88</button><button type="button" class="primary" data-confirm>\u4FDD\u5B58</button></div>
       </footer>
-    </div>`;let w=l.querySelector(".tt-oracle-quick-dialog-list"),T=l.querySelector("[data-quick-add]"),jt=l.querySelector("[data-quick-summary]"),R=l.querySelector("[data-quick-dialog-search]"),M=l.querySelector("[data-quick-restore-missing]"),K=l.querySelector("[data-quick-restore]"),et=l.querySelector("[data-quick-conflict]"),ot=l.querySelector("[data-quick-conflict-text]"),C=l.querySelector("[data-quick-copy-draft]"),V=l.querySelector("[data-quick-reload-remote]"),G=l.querySelector("[data-quick-close]"),Q=l.querySelector("[data-cancel]"),P=l.querySelector("[data-confirm]"),J=[...l.querySelectorAll("[data-quick-filter]")],St=g(e=>String(e||"").replace(/\s+/g," ").trim().slice(0,180),"preview"),at=g(()=>!!(F.trim()||L!=="all"),"orderLocked"),_=g((e="",t=null)=>{let a=String(e||"").trim();H=t&&Array.isArray(t.latestCommands)?t:null,ot&&(ot.textContent=a),et&&(et.hidden=!a),C&&(C.textContent="\u590D\u5236\u5F53\u524D\u8349\u7A3F"),V&&(V.hidden=!H)},"setConflict"),rt=g(e=>{i=!!e,P&&(P.disabled=i,P.textContent=i?"\u4FDD\u5B58\u4E2D\u2026":"\u4FDD\u5B58"),Q&&(Q.disabled=i),G&&(G.disabled=i),V&&(V.disabled=i),T&&(T.disabled=i||o.length>=O||o.length>=s),K&&(K.disabled=i),M&&(M.disabled=i),R&&(R.disabled=i),J.forEach(t=>{t.disabled=i}),i?w.querySelectorAll("button").forEach(t=>{t.disabled=!0}):m({preserveScroll:!0})},"setSaving"),it=g(()=>{if(typeof b!="function")return[];let e=n(b());return It(o,e)},"getMissingDefaults"),m=g(({preserveScroll:e=!1,scrollToId:t="",scrollEdge:a=""}={})=>{let d=e?w.scrollTop:null,p=F.trim().toLocaleLowerCase(),B=at(),u=o.map((r,f)=>({item:r,index:f})).filter(({item:r})=>L==="favorite"&&!r.favorite?!1:!p||`${r.name} ${r.content}`.toLocaleLowerCase().includes(p)),E=o.length>=O||o.length>=s;if(T.disabled=i||E,T.innerHTML=E?"<span>\u5DF2\u6EE1</span>":`${bt}<span>\u65B0\u5EFA</span>`,T.title=E?`\u6700\u591A\u53EA\u80FD\u4FDD\u5B58 ${s} \u6761\u5FEB\u6377\u6307\u4EE4`:"\u65B0\u5EFA\u5FEB\u6377\u6307\u4EE4",jt.textContent=u.length===o.length?`${o.length} / ${s}`:`${u.length} / ${o.length}`,J.forEach(r=>{let f=r.dataset.quickFilter===L;r.classList.toggle("active",f),r.setAttribute("aria-pressed",String(f))}),M){let r=it(),f=Math.max(0,s-o.length),z=Math.min(r.length,f);M.hidden=z===0,M.textContent=z>0?`\u8865\u56DE\u7F3A\u5931\u9ED8\u8BA4\u9879 (${z})`:"\u8865\u56DE\u7F3A\u5931\u9ED8\u8BA4\u9879",M.title=z>0?`\u5C06 ${z} \u6761\u7F3A\u5931\u7684\u5185\u7F6E\u9ED8\u8BA4\u9879\u8FFD\u52A0\u5230\u672B\u5C3E\uFF0C\u4E0D\u5220\u9664\u81EA\u5EFA\u9879`:""}w.innerHTML=u.length?u.map(({item:r,index:f})=>{let z=$===r.id;return`<article data-quick-row="${x(r.id)}" class="${z?"expanded":""}${r.favorite?" is-favorite":""}">
+    </div>`;let k=l.querySelector(".tt-oracle-quick-dialog-list"),T=l.querySelector("[data-quick-add]"),jt=l.querySelector("[data-quick-summary]"),R=l.querySelector("[data-quick-dialog-search]"),M=l.querySelector("[data-quick-restore-missing]"),K=l.querySelector("[data-quick-restore]"),et=l.querySelector("[data-quick-conflict]"),ot=l.querySelector("[data-quick-conflict-text]"),C=l.querySelector("[data-quick-copy-draft]"),V=l.querySelector("[data-quick-reload-remote]"),I=l.querySelector("[data-quick-close]"),Q=l.querySelector("[data-cancel]"),P=l.querySelector("[data-confirm]"),J=[...l.querySelectorAll("[data-quick-filter]")],St=g(e=>String(e||"").replace(/\s+/g," ").trim().slice(0,180),"preview"),at=g(()=>!!(F.trim()||L!=="all"),"orderLocked"),_=g((e="",t=null)=>{let a=String(e||"").trim();G=t&&Array.isArray(t.latestCommands)?t:null,ot&&(ot.textContent=a),et&&(et.hidden=!a),C&&(C.textContent="\u590D\u5236\u5F53\u524D\u8349\u7A3F"),V&&(V.hidden=!G)},"setConflict"),rt=g(e=>{i=!!e,P&&(P.disabled=i,P.textContent=i?"\u4FDD\u5B58\u4E2D\u2026":"\u4FDD\u5B58"),Q&&(Q.disabled=i),I&&(I.disabled=i),V&&(V.disabled=i),T&&(T.disabled=i||o.length>=O||o.length>=s),K&&(K.disabled=i),M&&(M.disabled=i),R&&(R.disabled=i),J.forEach(t=>{t.disabled=i}),i?k.querySelectorAll("button").forEach(t=>{t.disabled=!0}):m({preserveScroll:!0})},"setSaving"),it=g(()=>{if(typeof b!="function")return[];let e=n(b());return Ht(o,e)},"getMissingDefaults"),m=g(({preserveScroll:e=!1,scrollToId:t="",scrollEdge:a=""}={})=>{let d=e?k.scrollTop:null,p=F.trim().toLocaleLowerCase(),B=at(),u=o.map((r,f)=>({item:r,index:f})).filter(({item:r})=>L==="favorite"&&!r.favorite?!1:!p||`${r.name} ${r.content}`.toLocaleLowerCase().includes(p)),E=o.length>=O||o.length>=s;if(T.disabled=i||E,T.innerHTML=E?"<span>\u5DF2\u6EE1</span>":`${bt}<span>\u65B0\u5EFA</span>`,T.title=E?`\u6700\u591A\u53EA\u80FD\u4FDD\u5B58 ${s} \u6761\u5FEB\u6377\u6307\u4EE4`:"\u65B0\u5EFA\u5FEB\u6377\u6307\u4EE4",jt.textContent=u.length===o.length?`${o.length} / ${s}`:`${u.length} / ${o.length}`,J.forEach(r=>{let f=r.dataset.quickFilter===L;r.classList.toggle("active",f),r.setAttribute("aria-pressed",String(f))}),M){let r=it(),f=Math.max(0,s-o.length),z=Math.min(r.length,f);M.hidden=z===0,M.textContent=z>0?`\u8865\u56DE\u7F3A\u5931\u9ED8\u8BA4\u9879 (${z})`:"\u8865\u56DE\u7F3A\u5931\u9ED8\u8BA4\u9879",M.title=z>0?`\u5C06 ${z} \u6761\u7F3A\u5931\u7684\u5185\u7F6E\u9ED8\u8BA4\u9879\u8FFD\u52A0\u5230\u672B\u5C3E\uFF0C\u4E0D\u5220\u9664\u81EA\u5EFA\u9879`:""}k.innerHTML=u.length?u.map(({item:r,index:f})=>{let z=$===r.id;return`<article data-quick-row="${x(r.id)}" class="${z?"expanded":""}${r.favorite?" is-favorite":""}">
           <button type="button" class="tt-oracle-quick-dialog-favorite${r.favorite?" active":""}" data-quick-favorite="${x(r.id)}" title="${r.favorite?"\u53D6\u6D88\u5E38\u9A7B":"\u8BBE\u4E3A\u5E38\u9A7B"}" aria-label="${r.favorite?"\u53D6\u6D88\u5E38\u9A7B":"\u8BBE\u4E3A\u5E38\u9A7B"}" aria-pressed="${String(!!r.favorite)}">${r.favorite?Ct:Mt}</button>
           <button type="button" class="tt-oracle-quick-dialog-main" data-quick-edit="${x(r.id)}"><strong>${x(r.name)}</strong><small>${x(St(r.content))}</small></button>
           <button type="button" class="tt-oracle-quick-dialog-more" data-quick-more="${x(r.id)}" title="\u66F4\u591A\u64CD\u4F5C" aria-label="\u66F4\u591A\u64CD\u4F5C" aria-expanded="${z}">${At}</button>
@@ -1512,4 +1533,4 @@ ${v}`}).join(`
               <button type="button" class="danger" data-quick-remove="${x(r.id)}" title="\u5220\u9664" aria-label="\u5220\u9664">${Vt}</button>
             </span>
           </span>`:""}
-        </article>`}).join(""):'<p class="tt-oracle-quick-dialog-empty">\u6CA1\u6709\u5339\u914D\u7684\u5FEB\u6377\u6307\u4EE4\u3002</p>',a==="top"?(w.scrollTop=0,(t?w.querySelector(`[data-quick-row="${t.replace(/"/g,'\\"')}"]`):null)?.scrollIntoView?.({block:"nearest",behavior:"smooth"})):a==="bottom"?(w.scrollTop=w.scrollHeight,(t?w.querySelector(`[data-quick-row="${t.replace(/"/g,'\\"')}"]`):null)?.scrollIntoView?.({block:"nearest",behavior:"smooth"})):e&&d!=null&&(w.scrollTop=d)},"renderList"),nt=g(async(e="")=>{if(i)return;let t=o.find(u=>u.id===e);if(!t&&o.length>=s)return;let a=await ut(c,{signal:S.signal,accent:q.accent,onAccent:q.onAccent,title:t?"\u7F16\u8F91\u5FEB\u6377\u6307\u4EE4":"\u65B0\u5EFA\u5FEB\u6377\u6307\u4EE4",fields:[{label:"\u540D\u79F0\uFF08\u6700\u591A 60 \u5B57\uFF09",value:t?.name||"",placeholder:N,maxLength:60},{label:"\u6307\u4EE4\u5185\u5BB9\uFF08\u6700\u591A 8000 \u5B57\uFF09",type:"textarea",value:t?.content||"",maxLength:8e3},{label:"\u8BBE\u4E3A\u5E38\u9A7B\u5FEB\u6377\u9879",description:"\u52FE\u9009\u540E\u4F1A\u9ED8\u8BA4\u663E\u793A\u5728\u5FEB\u6377\u9762\u677F\u9996\u9875",type:"checkbox",value:t?!!t.favorite:!1}]});if(!a||S.signal.aborted)return;let[d,p,B]=a;if(!(!d||!p)){if(t)Object.assign(t,{name:d,content:p,favorite:!!B}),o=n(o).slice(0,s),m({preserveScroll:!0});else if(o.length<s){let u=`${k}-${W()}`;o.push({id:u,name:d,content:p,favorite:!!B}),o=n(o).slice(0,s),m({scrollToId:u,scrollEdge:"bottom"})}}},"editCommand"),U=g((e,t=0,a="")=>{if(i||at())return;let d=o.findIndex(u=>u.id===e);if(d<0)return;let p=a==="top"?0:a==="bottom"?o.length-1:d+t;if(p<0||p>=o.length||p===d)return;let[B]=o.splice(d,1);o.splice(p,0,B),m(a==="top"||a==="bottom"?{scrollToId:e,scrollEdge:a}:{preserveScroll:!0})},"move"),lt=g(()=>A(null),"abort"),A=g(e=>{S.signal.aborted||(clearTimeout(I),I=null,S.abort(),Y?.removeEventListener("abort",lt),c.removeEventListener("keydown",dt),$t(),l.remove(),tt(e))},"close"),dt=g(e=>{e.key==="Escape"&&!i&&gt(l)&&A(null)},"onKeyDown");T.onclick=()=>void nt(),R.oninput=e=>{i||(F=e.target.value,$="",m())},J.forEach(e=>{e.onclick=()=>{i||(L=e.dataset.quickFilter,$="",m())}}),w.onclick=e=>{if(i)return;let t=e.target.closest("button");if(!t)return;let a=t.dataset.quickFavorite||t.dataset.quickEdit||t.dataset.quickMore||t.dataset.quickTop||t.dataset.quickUp||t.dataset.quickDown||t.dataset.quickBottom||t.dataset.quickCopy||t.dataset.quickRemove,d=o.find(p=>p.id===a);if(d){if(t.dataset.quickFavorite)d.favorite=!d.favorite;else{if(t.dataset.quickEdit)return void nt(a);if(t.dataset.quickMore){$=$===a?"":a,m({preserveScroll:!0});return}else{if(t.dataset.quickTop)return void U(a,0,"top");if(t.dataset.quickUp)return void U(a,-1);if(t.dataset.quickDown)return void U(a,1);if(t.dataset.quickBottom)return void U(a,0,"bottom");if(t.dataset.quickCopy&&o.length<s){let p=o.indexOf(d);o.splice(p+1,0,{...d,id:`${k}-${W()}`,name:`${d.name} \u526F\u672C`,favorite:!1})}else t.dataset.quickRemove&&(o=o.filter(p=>p.id!==a),$="")}}o=n(o).slice(0,s),m({preserveScroll:!0})}},M.onclick=()=>{if(i)return;let e=it(),t=Math.max(0,s-o.length);!e.length||t<=0||(o=n([...o,...e.slice(0,t)]).slice(0,s),m({scrollEdge:"bottom"}))},K.onclick=async()=>{if(i)return;let e=n(b()).slice(0,s);await mt(c,{signal:S.signal,accent:q.accent,onAccent:q.onAccent,title:`\u6062\u590D${D}`,message:`\u7528 ${e.length} \u6761\u201C${D}\u201D\u66FF\u6362\u5F53\u524D\u5168\u90E8\u5FEB\u6377\u6307\u4EE4\uFF1F`,confirmText:"\u6062\u590D"})&&(S.signal.aborted||(o=e,F="",L="all",$="",R.value="",m()))},C.onclick=async()=>{let e=Ht(n(o).slice(0,s));if(!e){C.textContent="\u5F53\u524D\u5217\u8868\u4E3A\u7A7A";return}try{await st(c,e),C.textContent="\u5DF2\u590D\u5236\u8349\u7A3F"}catch{C.textContent="\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u9010\u6761\u70B9\u5F00\u590D\u5236"}clearTimeout(I),I=setTimeout(()=>{!S.signal.aborted&&C&&(C.textContent="\u590D\u5236\u5F53\u524D\u8349\u7A3F")},2500)},V.onclick=()=>{if(i||!H)return;let{latestCommands:e,onReloadApplied:t}=H;o=n(e).slice(0,s),F="",L="all",$="",R.value="",_("");try{t?.(o)}catch{}m()},G&&(G.onclick=()=>{i||A(null)}),Q.onclick=()=>{i||A(null)},P.onclick=async()=>{let e=n(o).slice(0,s);if(typeof Z!="function"){A(e);return}if(i)return;let t=JSON.stringify(e);rt(!0),_("");let a;try{a=await Z(e)}catch(d){a={ok:!1,error:d?.message||String(d)}}if(!S.signal.aborted){if(rt(!1),!a||a.ok!==!1){if(JSON.stringify(n(o).slice(0,s))!==t){_("\u521A\u624D\u70B9\u51FB\u65F6\u7684\u5FEB\u6377\u6307\u4EE4\u5217\u8868\u5DF2\u4FDD\u5B58\uFF0C\u68C0\u6D4B\u5230\u7B49\u5F85\u54CD\u5E94\u671F\u95F4\u5217\u8868\u53D1\u751F\u4E86\u65B0\u7684\u6539\u52A8\uFF1B\u8BF7\u518D\u6B21\u70B9\u51FB\u201C\u4FDD\u5B58\u201D\u63D0\u4EA4\u6700\u65B0\u5185\u5BB9");return}A(e);return}_(a.error||"\u5FEB\u6377\u6307\u4EE4\u4FDD\u5B58\u5931\u8D25\uFF0C\u4F60\u7684\u6539\u52A8\u5DF2\u4FDD\u7559\u5728\u5F53\u524D\u7A97\u53E3\u4E2D",Array.isArray(a.latestCommands)?{latestCommands:a.latestCommands,onReloadApplied:a.onReloadApplied}:null)}},l.addEventListener("pointerdown",e=>{e.target===l&&!i&&A(null)}),c.addEventListener("keydown",dt),Y?.addEventListener("abort",lt,{once:!0});let $t=xt(l,{scrollSelector:".tt-oracle-quick-dialog-list"});m()})}g(Wt,"quickCommandsDialog");export{ft as a,ht as b,Ht as c,Wt as d};
+        </article>`}).join(""):'<p class="tt-oracle-quick-dialog-empty">\u6CA1\u6709\u5339\u914D\u7684\u5FEB\u6377\u6307\u4EE4\u3002</p>',a==="top"?(k.scrollTop=0,(t?k.querySelector(`[data-quick-row="${t.replace(/"/g,'\\"')}"]`):null)?.scrollIntoView?.({block:"nearest",behavior:"smooth"})):a==="bottom"?(k.scrollTop=k.scrollHeight,(t?k.querySelector(`[data-quick-row="${t.replace(/"/g,'\\"')}"]`):null)?.scrollIntoView?.({block:"nearest",behavior:"smooth"})):e&&d!=null&&(k.scrollTop=d)},"renderList"),nt=g(async(e="")=>{if(i)return;let t=o.find(u=>u.id===e);if(!t&&o.length>=s)return;let a=await ut(c,{signal:S.signal,accent:q.accent,onAccent:q.onAccent,title:t?"\u7F16\u8F91\u5FEB\u6377\u6307\u4EE4":"\u65B0\u5EFA\u5FEB\u6377\u6307\u4EE4",fields:[{label:"\u540D\u79F0\uFF08\u6700\u591A 60 \u5B57\uFF09",value:t?.name||"",placeholder:N,maxLength:60},{label:"\u6307\u4EE4\u5185\u5BB9\uFF08\u6700\u591A 8000 \u5B57\uFF09",type:"textarea",value:t?.content||"",maxLength:8e3},{label:"\u8BBE\u4E3A\u5E38\u9A7B\u5FEB\u6377\u9879",description:"\u52FE\u9009\u540E\u4F1A\u9ED8\u8BA4\u663E\u793A\u5728\u5FEB\u6377\u9762\u677F\u9996\u9875",type:"checkbox",value:t?!!t.favorite:!1}]});if(!a||S.signal.aborted)return;let[d,p,B]=a;if(!(!d||!p)){if(t)Object.assign(t,{name:d,content:p,favorite:!!B}),o=n(o).slice(0,s),m({preserveScroll:!0});else if(o.length<s){let u=`${y}-${W()}`;o.push({id:u,name:d,content:p,favorite:!!B}),o=n(o).slice(0,s),m({scrollToId:u,scrollEdge:"bottom"})}}},"editCommand"),U=g((e,t=0,a="")=>{if(i||at())return;let d=o.findIndex(u=>u.id===e);if(d<0)return;let p=a==="top"?0:a==="bottom"?o.length-1:d+t;if(p<0||p>=o.length||p===d)return;let[B]=o.splice(d,1);o.splice(p,0,B),m(a==="top"||a==="bottom"?{scrollToId:e,scrollEdge:a}:{preserveScroll:!0})},"move"),lt=g(()=>A(null),"abort"),A=g(e=>{S.signal.aborted||(clearTimeout(H),H=null,S.abort(),Y?.removeEventListener("abort",lt),c.removeEventListener("keydown",dt),$t(),l.remove(),tt(e))},"close"),dt=g(e=>{e.key==="Escape"&&!i&&gt(l)&&A(null)},"onKeyDown");T.onclick=()=>void nt(),R.oninput=e=>{i||(F=e.target.value,$="",m())},J.forEach(e=>{e.onclick=()=>{i||(L=e.dataset.quickFilter,$="",m())}}),k.onclick=e=>{if(i)return;let t=e.target.closest("button");if(!t)return;let a=t.dataset.quickFavorite||t.dataset.quickEdit||t.dataset.quickMore||t.dataset.quickTop||t.dataset.quickUp||t.dataset.quickDown||t.dataset.quickBottom||t.dataset.quickCopy||t.dataset.quickRemove,d=o.find(p=>p.id===a);if(d){if(t.dataset.quickFavorite)d.favorite=!d.favorite;else{if(t.dataset.quickEdit)return void nt(a);if(t.dataset.quickMore){$=$===a?"":a,m({preserveScroll:!0});return}else{if(t.dataset.quickTop)return void U(a,0,"top");if(t.dataset.quickUp)return void U(a,-1);if(t.dataset.quickDown)return void U(a,1);if(t.dataset.quickBottom)return void U(a,0,"bottom");if(t.dataset.quickCopy&&o.length<s){let p=o.indexOf(d);o.splice(p+1,0,{...d,id:`${y}-${W()}`,name:`${d.name} \u526F\u672C`,favorite:!1})}else t.dataset.quickRemove&&(o=o.filter(p=>p.id!==a),$="")}}o=n(o).slice(0,s),m({preserveScroll:!0})}},M.onclick=()=>{if(i)return;let e=it(),t=Math.max(0,s-o.length);!e.length||t<=0||(o=n([...o,...e.slice(0,t)]).slice(0,s),m({scrollEdge:"bottom"}))},K.onclick=async()=>{if(i)return;let e=n(b()).slice(0,s);await mt(c,{signal:S.signal,accent:q.accent,onAccent:q.onAccent,title:`\u6062\u590D${D}`,message:`\u7528 ${e.length} \u6761\u201C${D}\u201D\u66FF\u6362\u5F53\u524D\u5168\u90E8\u5FEB\u6377\u6307\u4EE4\uFF1F`,confirmText:"\u6062\u590D"})&&(S.signal.aborted||(o=e,F="",L="all",$="",R.value="",m()))},C.onclick=async()=>{let e=Gt(n(o).slice(0,s));if(!e){C.textContent="\u5F53\u524D\u5217\u8868\u4E3A\u7A7A";return}try{await st(c,e),C.textContent="\u5DF2\u590D\u5236\u8349\u7A3F"}catch{C.textContent="\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u9010\u6761\u70B9\u5F00\u590D\u5236"}clearTimeout(H),H=setTimeout(()=>{!S.signal.aborted&&C&&(C.textContent="\u590D\u5236\u5F53\u524D\u8349\u7A3F")},2500)},V.onclick=()=>{if(i||!G)return;let{latestCommands:e,onReloadApplied:t}=G;o=n(e).slice(0,s),F="",L="all",$="",R.value="",_("");try{t?.(o)}catch{}m()},I&&(I.onclick=()=>{i||A(null)}),Q.onclick=()=>{i||A(null)},P.onclick=async()=>{let e=n(o).slice(0,s);if(typeof Z!="function"){A(e);return}if(i)return;let t=JSON.stringify(e);rt(!0),_("");let a;try{a=await Z(e)}catch(d){a={ok:!1,error:d?.message||String(d)}}if(!S.signal.aborted){if(rt(!1),!a||a.ok!==!1){if(JSON.stringify(n(o).slice(0,s))!==t){_("\u521A\u624D\u70B9\u51FB\u65F6\u7684\u5FEB\u6377\u6307\u4EE4\u5217\u8868\u5DF2\u4FDD\u5B58\uFF0C\u68C0\u6D4B\u5230\u7B49\u5F85\u54CD\u5E94\u671F\u95F4\u5217\u8868\u53D1\u751F\u4E86\u65B0\u7684\u6539\u52A8\uFF1B\u8BF7\u518D\u6B21\u70B9\u51FB\u201C\u4FDD\u5B58\u201D\u63D0\u4EA4\u6700\u65B0\u5185\u5BB9");return}A(e);return}_(a.error||"\u5FEB\u6377\u6307\u4EE4\u4FDD\u5B58\u5931\u8D25\uFF0C\u4F60\u7684\u6539\u52A8\u5DF2\u4FDD\u7559\u5728\u5F53\u524D\u7A97\u53E3\u4E2D",Array.isArray(a.latestCommands)?{latestCommands:a.latestCommands,onReloadApplied:a.onReloadApplied}:null)}},l.addEventListener("pointerdown",e=>{e.target===l&&!i&&A(null)}),c.addEventListener("keydown",dt),Y?.addEventListener("abort",lt,{once:!0});let $t=xt(l,{scrollSelector:".tt-oracle-quick-dialog-list"});m()})}g(Wt,"quickCommandsDialog");export{ft as a,ht as b,Gt as c,Wt as d};
